@@ -1,0 +1,172 @@
+{
+ "title": "The Calm Carrier Challenge · Concept preview for Amanda Campion",
+ "theme": "--bg:#e4e2d8;--paper:#f6f4ee;--card:#fdfcf8;--ink:#20251f;--ink-2:#434a41;--muted:#727a6e;--line:#e1ded2;--line-2:#c3c7b6;--accent:#4f6b4a;--accent-2:#a8b99a;--soft:#e9eedf;--ring:#cfe0bf;--tip:#efeddc;--tip-ink:#5a5a2c;--serif:'Libre Caslon Text',Georgia,serif;--serif-w:700",
+ "fonts": [
+  [
+   "Libre Caslon Text",
+   "libre-caslon-text",
+   700
+  ]
+ ],
+ "creator": "Amanda J Campion CAB · Kittysitty",
+ "tabs": [
+  "Sales page",
+  "Inside",
+  "How we'd work"
+ ],
+ "img": {
+  "hero": "/ABS/PATH/k_hero.jpg",
+  "sniff": "/ABS/PATH/k_sniff.jpg",
+  "treat": "/ABS/PATH/k_treat.jpg",
+  "car": "/ABS/PATH/k_car.jpg"
+ },
+ "sales": {
+  "hero": "hero",
+  "heroAlt": "A tabby cat asleep in an open carrier beside a sofa",
+  "h1": "The Calm Carrier Challenge",
+  "sub": "Turn the carrier from the thing your cat runs from into a place they choose to nap. Gently, one small step a day.",
+  "meta": "14 short sessions · 5–10 minutes a day · Any cat, any age",
+  "h2": "From hiding under the bed to calm car rides",
+  "lead": "Most cats only see the carrier on the way to the vet. This programme changes what the carrier means to them, slowly and at your cat's pace.",
+  "cards": [
+   {
+    "img": "sniff",
+    "label": "Days 1–5",
+    "title": "Make it furniture",
+    "text": "The carrier moves into the living room, door off, and becomes part of everyday life."
+   },
+   {
+    "img": "treat",
+    "label": "Days 6–10",
+    "title": "Build good associations",
+    "text": "Treats, play and meals near and inside the carrier, so going in feels rewarding."
+   },
+   {
+    "img": "car",
+    "label": "Days 11–14",
+    "title": "Practise the real thing",
+    "text": "Short closed-door moments, lifting, and a first calm trip to the car."
+   }
+  ],
+  "incH": "What's inside",
+  "includes": [
+   "14 short guided sessions from a Clinical Animal Behaviourist",
+   "Short videos showing each step with a real cat",
+   "How to read your cat's stress signals, and when to slow down",
+   "A simple progress tracker for each day",
+   "Tips for vet day itself"
+  ],
+  "fit": [
+   [
+    "Made for you if",
+    "your cat hides, cries or fights at the sight of the carrier."
+   ],
+   [
+    "Not a replacement for",
+    "a vet visit or a one-to-one behaviour consultation."
+   ]
+  ],
+  "priceLbl": "Launch price",
+  "price": "£19",
+  "was": "£29",
+  "priceNote": "One-time payment · Lifetime access · Go at your cat's pace",
+  "cta": "Start the challenge",
+  "cta2": "Start the Calm Carrier Challenge"
+ },
+ "app": {
+  "top": "hero",
+  "topPos": "center 55%",
+  "greeting": "Hello, Sarah and Miso",
+  "title": "Miso's carrier journey",
+  "total": 14,
+  "unit": "Day",
+  "ringLbl": "days",
+  "tipLbl": "Amanda's note",
+  "stepsH": "Today's session",
+  "doneMsg": "Lovely work. Stop while your cat is still relaxed.",
+  "lockedMsg": "It opens after the earlier days. There's no rush.",
+  "items": [
+   {
+    "t": "Day 1: The carrier moves in",
+    "chip": "Make it furniture · 5 min",
+    "img": "sniff",
+    "len": "2:30 · with Amanda",
+    "body": "Today the carrier stops being a vet-day surprise. It becomes something that just lives in your home.",
+    "tip": "Never push your cat towards the carrier. Let them discover it in their own time.",
+    "steps": [
+     "Take the door or top off the carrier",
+     "Place it somewhere your cat already likes to rest",
+     "Add a blanket that smells of home",
+     "Walk away and let your cat explore"
+    ]
+   },
+   {
+    "t": "Day 2: A treat trail",
+    "chip": "Make it furniture · 5 min",
+    "img": "treat",
+    "len": "3:10 · with Amanda",
+    "body": "A few treats near the carrier, then at the entrance, so it starts to mean good things.",
+    "tip": "If your cat looks tense, with ears back or tail flicking, move the treats further away and try again tomorrow.",
+    "steps": [
+     "Place 3 treats a short distance from the carrier",
+     "Place 2 treats at the entrance",
+     "Let your cat choose whether to go closer"
+    ]
+   },
+   {
+    "t": "Day 3: Mealtime nearby",
+    "chip": "Make it furniture · 10 min",
+    "img": "hero",
+    "len": "2:45 · with Amanda",
+    "body": "Feeding near the carrier links it with something your cat already loves.",
+    "tip": "Move the bowl a little closer each meal, only if your cat eats comfortably.",
+    "steps": [
+     "Put the food bowl near the carrier",
+     "Watch your cat's body language while eating",
+     "Note how close they were happy to eat"
+    ]
+   }
+  ]
+ },
+ "part": {
+  "img": "treat",
+  "pos": "center 40%",
+  "h2": "Your expertise. None of the building.",
+  "lead": "Owners already come to you for practical help. This gives them a way to follow your guidance at home, alongside your consultations rather than replacing them.",
+  "them": [
+   "What you bring",
+   [
+    "All behavioural guidance and the session plan",
+    "Clips and photos you already have",
+    "Final approval on every word",
+    "Sharing it with your audience"
+   ]
+  ],
+  "me": [
+   "What I handle",
+   [
+    "Designing and building the programme",
+    "Sales page, checkout and delivery",
+    "Launch posts and story templates",
+    "Customer questions and updates"
+   ]
+  ],
+  "terms": [
+   [
+    "Setup cost",
+    "None"
+   ],
+   [
+    "Net revenue split",
+    "50 / 50"
+   ],
+   [
+    "Who approves the content",
+    "You, always"
+   ]
+  ],
+  "note": "We start with one focused programme like this. If it helps your audience, it can grow into a small library: new cat, vet day, multi-cat homes.",
+  "cta": "Try day 1"
+ },
+ "foot": "Concept preview made for Amanda J Campion CAB · Images and content are illustrative · Educational only, not a substitute for veterinary care · Yuval Kanfi"
+}
