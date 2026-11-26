@@ -26,11 +26,11 @@ header{padding:clamp(24px,5vw,44px) 0 8px}
 h1{font:400 clamp(32px,6vw,52px)/1.05 "Archivo Black",sans-serif;margin:0 0 10px;text-wrap:balance}
 h1 span{color:var(--acc)}
 .lede{max-width:640px;color:var(--mute);margin:0}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 0;max-width:640px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 0;max-width:640px}
 .tab{position:relative;min-height:56px;padding:8px 10px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;justify-content:center;text-align:left}
 .tab small{font-weight:500;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.tab[aria-selected=true]{background:var(--chord);border-color:var(--chord);color:#fff}
-.tab[aria-selected=true] small{color:#d8c9b6}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab[aria-selected=true] small{color:#ffe6da}
 .tab .tick{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;display:none;place-items:center}
 .tab.done .tick{display:grid}
 .tab:focus-visible,button:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
@@ -63,6 +63,23 @@ h3{font-size:17px;margin:24px 0 10px}
 .steps input:checked+span{text-decoration:line-through;color:var(--mute)}
 .done-msg{display:none;margin-top:12px;font-weight:600;color:var(--acc)}
 .done-msg.on{display:block}
+.landing{padding:clamp(28px,6vw,56px) 0 36px;max-width:720px}
+.landing .lede{font-size:17px;margin-bottom:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.meta span{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.start{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:14px;background:var(--acc);color:#fff;font:700 17px Inter,sans-serif;text-decoration:none}
+.start:focus-visible,.pd:focus-visible,.back:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.lh{margin-top:40px}
+.plan{display:grid;gap:10px}
+.pd{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none}
+.pd .n{width:56px;height:56px;border-radius:12px;background:var(--acc);color:#fff;display:grid;place-items:center;font:400 22px "Archivo Black",sans-serif}
+.pd b{display:block;font-size:16px}
+.pd small{display:block;color:var(--mute);font-size:14px}
+.pd .go{color:var(--acc);font-weight:700;font-size:20px}
+.bar{padding:18px 0 0}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-weight:600}
+.nextday{display:flex;margin-top:22px}
+.nextday a{flex:1}
 .next{background:var(--chord);color:#f3ebdf;border-radius:22px;padding:clamp(22px,4vw,40px);margin:0 0 40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
 .next h2{color:#fff}
 .next p{color:#d8c9b6;margin:0 0 10px}
@@ -79,13 +96,21 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
 <body>
 <div class="flag">Private preview for <b>Fraser</b></div>
 <div class="wrap">
-<header>
-<p class="kick">Song Starter · Days 1 to 3</p>
+<section id="landing" class="landing">
+<p class="kick">Fraser's Song Starter</p>
 <h1>3 songs. <span>3 days.</span></h1>
-<p class="lede">Fraser's tutorials, with the chords and a short practice plan for each day.</p>
+<p class="lede">Learn three songs from start to finish, one a day, with Fraser's own tutorials. Each day builds on the last, from easy open chords to your first barre chord.</p>
+<div class="meta"><span>10–15 min a day</span><span>Chord charts included</span><span>Any acoustic or electric</span></div>
+<a class="start" href="#day-1">Start Day 1 →</a>
+<h3 class="lh">What you'll play</h3>
+<div class="plan" id="plan"></div>
+</section>
+<section id="app" hidden>
+<div class="bar"><a class="back" href="#overview">← Overview</a></div>
 <div class="tabs" role="tablist" id="tabs"></div>
-</header>
 <main id="day"></main>
+</section>
+<div id="extra">
 <section class="next">
 <div>
 <p class="kick">What the full version would add</p>
@@ -104,6 +129,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
 <div><b>Final day</b> · record yourself playing a full song</div>
 </div>
 </section>
+</div>
 <footer>Preview only. Videos are embedded from Fraser's public Instagram posts and stay on his account. Practice steps are a first draft for Fraser to change.</footer>
 </div>
 <script>
@@ -115,19 +141,19 @@ const C={
  Bm:{f:[-1,2,4,4,3,2],barre:2},B5:{f:[-1,2,4,4,-1,-1],n:"B5",alt:"easier swap for Bm"}
 };
 const DAYS=[
- {id:"day-1",tab:"Day 1",sub:"Delilah",reel:"Db1fwjWBaIL",views:"150K",kick:"Day 1 · Five open chords",title:"Hey There Delilah",
+ {id:"day-1",artist:"Plain White T's",skill:"Five open chords, all downstrokes",tab:"Day 1",sub:"Delilah",reel:"Db1fwjWBaIL",views:"150K",kick:"Day 1 · Five open chords",title:"Hey There Delilah",
   why:"An easy start: five open chords and a strum that's all downstrokes. Today is about getting clean changes without stopping.",
   chords:["C","Em","Am","G","F"],
   strum:{p:"↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓",note:"all downstrokes, 4 each on F and G when they share a bar"},
   tip:null,
   steps:["Watch the video once all the way through without playing","Play each chord shape on its own and let every string ring","Change C to Em four times, slowly, then Am to G","The easy F: just 3 strings. Get it to ring before you speed up","Play along with Fraser's video from the start","Play the whole thing once without stopping, even if it's messy"]},
- {id:"day-2",tab:"Day 2",sub:"Lover",reel:"Dcj7fLyvx5H",views:"111K",kick:"Day 2 · Add a hammer-on",title:"Lover You Should've Come Over",
+ {id:"day-2",artist:"Jeff Buckley",skill:"Up-strums and a hammer-on",tab:"Day 2",sub:"Lover",reel:"Dcj7fLyvx5H",views:"111K",kick:"Day 2 · Add a hammer-on",title:"Lover You Should've Come Over",
   why:"Fewer chords, but more feel. You'll add an up-strum and your first hammer-on, which makes a simple D chord sound like the record.",
   chords:["D","Cadd9","Em"],
   strum:{p:"↓  ↓ ↑ ↓",note:"down, then down-up-down"},
   tip:"When playing D, on the first strum hammer onto the high E string.",
   steps:["Warm up with yesterday's C to G change for one minute","Learn D, Cadd9 and Em. Cadd9 to Em only moves two fingers","Practise the strum on one chord until it feels steady","Fraser's hammer-on: strum D with the high E open, then hammer your finger down","Play along with the video at your own pace","Play it through once and notice what felt hardest"]},
- {id:"day-3",tab:"Day 3",sub:"Pretend",reel:"DdK4C1RSuC_",views:"82K",kick:"Day 3 · Your first barre chord",title:"Pretend",
+ {id:"day-3",artist:"Alex G",skill:"Your first barre chord",tab:"Day 3",sub:"Pretend",reel:"DdK4C1RSuC_",views:"82K",kick:"Day 3 · Your first barre chord",title:"Pretend",
   why:"The one your followers say makes them cry: barre chords. Start with the easier swap so you can play the song today, then work towards the full Bm.",
   chords:["E","A","Asus2","Bm","B5","F#m11/E","Bm6"],
   strum:{p:"follow the arrows on screen in the video",note:"",text:true},
@@ -151,7 +177,7 @@ const ticks=store.get("ss-ticks")||{};
 const tabs=document.getElementById("tabs"),main=document.getElementById("day");
 const isDone=d=>(ticks[d.id]||[]).filter(Boolean).length===d.steps.length;
 const drawTabs=cur=>{tabs.innerHTML=DAYS.map(d=>`<button class="tab${isDone(d)?" done":""}" role="tab" id="t-${d.id}" aria-selected="${d.id===cur}" data-id="${d.id}"><span class="tick">✓</span>${esc(d.tab)}<small>${esc(d.sub)}</small></button>`).join("")};
-const show=id=>{const d=DAYS.find(x=>x.id===id)||DAYS[0];drawTabs(d.id);const t=ticks[d.id]||[];
+const show=id=>{const d=DAYS.find(x=>x.id===id)||DAYS[0];const nx=DAYS[DAYS.indexOf(d)+1];drawTabs(d.id);const t=ticks[d.id]||[];
  main.innerHTML=`<section class="day" role="tabpanel" aria-labelledby="t-${d.id}">
  <div class="video"><div class="frame"><iframe src="https://www.instagram.com/p/${esc(d.reel)}/embed/" loading="lazy" title="Fraser's ${esc(d.title)} tutorial" allowfullscreen></iframe></div><p>Fraser's tutorial · ${esc(d.views)} views on <a href="https://www.instagram.com/p/${esc(d.reel)}/" target="_blank" rel="noopener">Instagram</a></p></div>
  <div><p class="kick">${esc(d.kick)}</p><h2>${esc(d.title)}</h2><p class="why">${esc(d.why)}</p>
@@ -159,14 +185,18 @@ const show=id=>{const d=DAYS.find(x=>x.id===id)||DAYS[0];drawTabs(d.id);const t=
  <h3>Strum</h3><div class="strum">${d.strum.text?`<span style="margin:0">Fraser shows the pattern as arrows on screen. Follow them in the video.</span>`:d.strum.p.split(" ").filter(Boolean).map(a=>`<i>${a}</i>`).join("")+`<span>${esc(d.strum.note)}</span>`}</div>
  ${d.tip?`<div class="tip"><b>Fraser's tip</b><q>${esc(d.tip)}</q></div>`:""}
  <h3>Today's practice</h3><ol class="steps">${d.steps.map((s,i)=>`<li><label><input type="checkbox" data-i="${i}"${t[i]?" checked":""}><span>${esc(s)}</span></label></li>`).join("")}</ol>
- <p class="done-msg${isDone(d)?" on":""}" id="dm">${d.id==="day-3"?"Three songs, three days. That's the preview done.":"Day done. Tomorrow's song is waiting in the next tab."}</p>
+ <p class="done-msg${isDone(d)?" on":""}" id="dm">${d.id==="day-3"?"Three songs, three days. That's the preview done.":"Day done. Tomorrow's song is ready."}</p>
+ <div class="nextday">${nx?`<a class="start" href="#${nx.id}">Next: ${esc(nx.tab)}, ${esc(nx.sub)} →</a>`:`<a class="start" href="#overview">Back to the overview</a>`}</div>
  </div></section>`;
  main.querySelectorAll(".steps input").forEach(cb=>cb.addEventListener("change",()=>{const a=ticks[d.id]||[];a[+cb.dataset.i]=cb.checked;ticks[d.id]=a;store.set("ss-ticks",ticks);document.getElementById("dm").classList.toggle("on",isDone(d));drawTabs(d.id)}));
- if(location.hash!=="#"+d.id)history.replaceState(null,"","#"+d.id);};
-tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)show(b.dataset.id)});
-tabs.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;const i=DAYS.findIndex(d=>d.id===(location.hash.slice(1)||"day-1"));const n=DAYS[(i+(e.key==="ArrowRight"?1:DAYS.length-1))%DAYS.length];show(n.id);document.getElementById("t-"+n.id).focus()});
-addEventListener("hashchange",()=>show(location.hash.slice(1)));
-show(location.hash.slice(1)||"day-1");
+ };
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)location.hash=b.dataset.id});
+tabs.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;const i=DAYS.findIndex(d=>d.id===(location.hash.slice(1)||"day-1"));const n=DAYS[(i+(e.key==="ArrowRight"?1:DAYS.length-1))%DAYS.length];location.hash=n.id;setTimeout(()=>document.getElementById("t-"+n.id).focus(),0)});
+document.getElementById("plan").innerHTML=DAYS.map((d,i)=>`<a class="pd" href="#${d.id}"><span class="n">${i+1}</span><span><b>${esc(d.title)}</b><small>${esc(d.artist)} · ${esc(d.skill)}</small></span><span class="go">→</span></a>`).join("");
+const route=()=>{const h=location.hash.slice(1),isDay=DAYS.some(d=>d.id===h);
+ document.getElementById("landing").hidden=isDay;document.getElementById("extra").hidden=isDay;document.getElementById("app").hidden=!isDay;
+ if(isDay)show(h);else main.innerHTML="";scrollTo(0,0)};
+addEventListener("hashchange",route);route();
 }
 </script>
 </body>
