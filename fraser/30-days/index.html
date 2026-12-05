@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Learn Guitar in 30 Days · preview for Fraser</title>
+<title>Learn Guitar in 5 Days · preview for Fraser</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111110);--ink:light-dark(#141413,#f2f0eb);--mute:light-dark(#77746c,#97948c);--line:light-dark(#e8e5de,#262523);--soft:light-dark(#f2efe8,#1b1a18);--acc:#e8622c}
 *{box-sizing:border-box;margin:0}
@@ -23,7 +23,7 @@ h1{font-size:clamp(34px,9vw,44px);line-height:1.05;letter-spacing:-.03em;font-we
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
 .cta{display:block;width:100%;margin-top:20px;padding:16px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;text-align:center}
 .wk{font-size:13px;color:var(--mute);padding:32px 0 6px;letter-spacing:.02em}
-#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+#list{display:grid;gap:10px;margin-top:28px}
 .row{position:relative;display:flex;align-items:center;justify-content:center;height:56px;border:1px solid var(--line);border-radius:14px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
 .row .ic{position:absolute;top:6px;right:6px;width:13px;height:13px}
 .row.done{border-color:var(--acc);color:var(--acc)}
@@ -77,7 +77,7 @@ footer{font-size:12px;color:var(--mute);margin-top:48px;padding-top:16px;border-
 <body class="land">
 <section id="landing">
   <canvas id="strings" aria-hidden="true"></canvas>
-  <h1>Learn guitar<br>in 30 days.</h1>
+  <h1>Learn guitar<br>in 5 days.</h1>
   <button class="cta" id="enter">Start</button>
 </section>
 <div class="wrap">
@@ -85,11 +85,11 @@ footer{font-size:12px;color:var(--mute);margin-top:48px;padding-top:16px;border-
 <section id="home">
   <header>
     <p class="by">with Fraser · @guitar.les</p>
-    <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 / 30</span></div>
+    <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 / 5</span></div>
     <button class="cta" id="go">Start Day 1</button>
   </header>
   <div id="list"></div>
-  <footer>Private preview for Fraser, nothing goes live without your OK. Mockup. Lesson titles are a first draft for Fraser to change, and the price is a placeholder.</footer>
+  <footer>Private preview for Fraser, nothing goes live without your OK. Mockup. Practice steps are a first draft for Fraser to change.</footer>
 </section>
 
 <section id="lesson">
@@ -107,9 +107,9 @@ footer{font-size:12px;color:var(--mute);margin-top:48px;padding-top:16px;border-
 <div class="sheet" id="pay" role="dialog" aria-modal="true" aria-labelledby="payh">
   <div class="card">
     <h2 id="payh">Keep going with Fraser</h2>
-    <p>Days 3 to 30. Pay once, yours to keep.</p>
-    <p class="price">£29 <small>one-time</small></p>
-    <button class="cta" id="sub">Unlock all 30 days</button>
+    <p>Days 2 to 5. Pay once, yours to keep.</p>
+    <p class="price">£19.99 <small>one-time</small></p>
+    <button class="cta" id="sub">Unlock all 5 days</button>
     <button class="x" id="close">Not now</button>
   </div>
 </div>
@@ -118,36 +118,29 @@ footer{font-size:12px;color:var(--mute);margin-top:48px;padding-top:16px;border-
 const LOCK='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const OK='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#e8622c" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const ARR='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg>';
-const weeks=[
- ['Week 1 · First chords',['Hold it, tune it','Your first chord: E minor','A minor and your first change','C major','G major','D major','Your first song with four chords']],
- ['Week 2 · Rhythm',['Counting to four','Down-up strumming','The strum behind most pop songs','One-minute chord changes','Muting the strings','E major and E7','Play along: a full song']],
- ['Week 3 · Fingers',['Notes on the low strings','Picking your first riff','A simple fingerpicking pattern','Power chords','Hammer-ons and pull-offs','An easy F chord','Song day: fingerpicked']],
- ['Week 4 · Putting it together',['Using a capo','Sus and add9 chords','Your first barre: B minor','The full F barre','Keeping time with a metronome','Reading tabs on your own','Working out a song by ear','Your practice routine after Day 30','Record yourself playing a full song']]
-];
-const days=[];weeks.forEach(w=>w[1].forEach(t=>days.push(t)));
+const days=['Fundamentals','Strumming','Learning chords','Chord transitions','Fingerpicking'];
 const L={
- 1:{len:'about 4 min',goal:'Get comfortable and get the guitar in tune.',steps:['Sit with the guitar on your right leg, body close to you','Tune each string with a free tuner app: E A D G B E','Play each open string from thickest to thinnest and let it ring','Pluck every string four times, slowly and evenly']},
- 2:{len:'about 5 min',goal:'Play E minor cleanly, with every string ringing.',chord:true,steps:['Put fingers 2 and 3 on the 2nd fret of the A and D strings','Press just behind the fret, with your fingertips arched','Strum all six strings down, four times','Lift your fingers off and put them back on, ten times']}
+ 1:{len:'about 4 min',goal:'Hold the guitar properly, tune it and get every string ringing.',steps:['Sit with the guitar on your right leg, body close to you','Tune each string with a free tuner app: E A D G B E','Play each open string from thickest to thinnest and let it ring','Pluck every string four times, slowly and evenly']},
 };
 let done=new Set();
-try{done=new Set(JSON.parse(localStorage.getItem('f30')||'[]'))}catch(e){}
-const save=()=>{try{localStorage.setItem('f30',JSON.stringify([...done]))}catch(e){}};
+try{done=new Set(JSON.parse(localStorage.getItem('f5')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('f5',JSON.stringify([...done]))}catch(e){}};
 const $=id=>document.getElementById(id);
 function render(){
  let h='',i=0;
- for(i=1;i<=30;i++){const free=i<=2,d=done.has(i);
+ for(i=1;i<=5;i++){const free=i<=1,d=done.has(i);
   h+=`<button class="row ${d?'done':''} ${free?'':'locked'}" data-d="${i}" aria-label="Day ${i}${free?'':', locked'}">Day ${i}${d?OK:free?'':LOCK}</button>`}
  $('list').innerHTML=h;
- $('pbar').style.width=(done.size/30*100)+'%';$('ptxt').textContent=done.size+' / 30';
- const next=[1,2].find(n=>!done.has(n));
- $('go').textContent=next?`Start Day ${next}`:'Continue to Day 3';
- $('go').dataset.d=next||3;
+ $('pbar').style.width=(done.size/5*100)+'%';$('ptxt').textContent=done.size+' / 5';
+ const next=[1].find(n=>!done.has(n));
+ $('go').textContent=next?`Start Day ${next}`:'Continue to Day 2';
+ $('go').dataset.d=next||2;
 }
 const EM='<svg viewBox="0 0 84 100" fill="none" stroke="currentColor"><g stroke-width="1" opacity=".5"><path d="M12 20v70M24 20v70M36 20v70M48 20v70M60 20v70M72 20v70M12 37.5h60M12 55h60M12 72.5h60M12 90h60"/></g><path d="M12 20h60" stroke-width="3"/><g fill="currentColor" stroke="none"><circle cx="24" cy="46" r="5"/><circle cx="36" cy="46" r="5"/></g><g stroke-width="1.3"><circle cx="12" cy="11" r="3.5"/><circle cx="48" cy="11" r="3.5"/><circle cx="60" cy="11" r="3.5"/><circle cx="72" cy="11" r="3.5"/></g></svg>';
 function open(d){
- if(d>2){$('pay').classList.add('on');$('sub').focus();return}
+ if(d>1){$('pay').classList.add('on');$('sub').focus();return}
  const l=L[d];
- $('lday').textContent=`Day ${d} of 30`;$('ltitle').textContent=days[d-1];$('lgoal').textContent=l.goal;$('vlen').textContent=l.len;
+ $('lday').textContent=`Day ${d} of 5`;$('ltitle').textContent=days[d-1];$('lgoal').textContent=l.goal;$('vlen').textContent=l.len;
  $('lchord').innerHTML=l.chord?`<div class="chord">${EM}<p><b>E minor</b>Two fingers, all six strings ring</p></div>`:'';
  $('steps').innerHTML=l.steps.map(s=>`<li><label><input type="checkbox"${done.has(d)?' checked':''}><span>${s}</span></label></li>`).join('');
  const fin=$('fin');fin.dataset.d=d;
@@ -160,7 +153,7 @@ $('list').onclick=e=>{const b=e.target.closest('.row');if(b)open(+b.dataset.d)};
 $('go').onclick=()=>open(+$('go').dataset.d);
 $('back').onclick=home;
 $('enter').onclick=()=>{document.body.classList.remove('land');scrollTo(0,0)};
-$('fin').onclick=()=>{const d=+$('fin').dataset.d;done.add(d);save();open(d+1>2?d:d+1);if(d===2)home()};
+$('fin').onclick=()=>{const d=+$('fin').dataset.d;done.add(d);save();home()};
 const close=()=>$('pay').classList.remove('on');
 $('close').onclick=close;$('pay').onclick=e=>{if(e.target.id==='pay')close()};
 $('sub').onclick=()=>{$('sub').textContent='Checkout would open here';};
